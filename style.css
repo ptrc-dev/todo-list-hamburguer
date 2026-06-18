@@ -1,0 +1,885 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+
+    --bg: #f4f4f4;
+    --card: #ffffff;
+    --primary: #f8b400;
+    --secondary: #111111;
+    --danger: #d62828;
+    --success: #22c55e;
+    --gray: #777;
+    --border: #e8e8e8;
+
+}
+
+body {
+
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--secondary);
+
+    max-width: 500px;
+    margin: auto;
+
+    padding-bottom:120px;
+
+}
+
+
+/* ==========================
+ HEADER
+========================== */
+
+.header{
+
+    background:#111;
+    color:#fff;
+
+    display:flex;
+    align-items:center;
+    gap:16px;
+
+    padding:18px;
+
+    position:sticky;
+    top:0;
+    z-index:100;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.2);
+
+
+
+}
+.header span{
+    display: block;
+    font-size: 20px !important;
+}
+
+.logo{
+
+    width:70px;
+    height:70px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    background:#fff;
+
+}
+
+.header h1{
+
+    font-size:22px;
+
+}
+
+.header span{
+
+    color:#f8b400;
+    font-size:14px;
+
+}
+
+
+/* ==========================
+ RESUMO
+========================== */
+
+.resume{
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+
+    gap:12px;
+
+    padding:16px;
+
+}
+
+.resume-card{
+
+    background:#fff;
+
+    border-radius:14px;
+
+    padding:14px;
+
+    text-align:center;
+
+    box-shadow:0 3px 8px rgba(0,0,0,.08);
+
+}
+
+.resume-card small{
+
+    display:block;
+    color:#777;
+
+    margin-bottom:8px;
+
+}
+
+.resume-card strong{
+
+    font-size:18px;
+
+}
+
+
+/* ==========================
+ PESQUISA
+========================== */
+
+.search{
+
+    padding:0 16px 16px;
+
+}
+
+.search input{
+
+    width:100%;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:14px;
+
+    font-size:16px;
+
+    outline:none;
+
+    background:#fff;
+
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+
+}
+
+
+/* ==========================
+ LISTA
+========================== */
+
+#ordersList{
+
+    padding:0 16px 20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+
+/* ==========================
+ CARD
+========================== */
+
+.order-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:16px;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+
+}
+
+.card-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.customer-name{
+
+    font-size:20px;
+
+}
+
+.time{
+
+    color:#777;
+
+}
+
+.status{
+
+    font-size:13px;
+
+    padding:8px 12px;
+
+    border-radius:999px;
+
+    color:#fff;
+
+}
+
+.status.paid{
+
+    background:#22c55e;
+
+}
+
+.status.pending{
+
+    background:#d62828;
+
+}
+
+.card-total{
+
+    margin-top:18px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    font-size:18px;
+
+}
+
+.card-total strong{
+
+    color:#111;
+
+}
+
+.expand{
+
+    width:100%;
+
+    margin-top:16px;
+
+    border:none;
+
+    background:#f8b400;
+
+    color:#111;
+
+    padding:14px;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+.expand:hover{
+
+    opacity:.9;
+
+}
+
+
+/* ==========================
+ DETALHES
+========================== */
+
+.details{
+
+    display:none;
+
+    margin-top:18px;
+
+    border-top:1px solid #eee;
+
+    padding-top:18px;
+
+}
+
+.details.open{
+
+    display:block;
+
+}
+
+.items{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+.item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+}
+
+.observation{
+
+    margin-top:16px;
+
+    background:#fafafa;
+
+    border-radius:10px;
+
+    padding:12px;
+
+    color:#666;
+
+    font-size:14px;
+
+}
+
+
+/* ==========================
+ BOTÕES CARD
+========================== */
+
+.actions{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:10px;
+
+    margin-top:18px;
+
+}
+
+.actions button{
+
+    border:none;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+}
+
+.togglePaid{
+
+    background:#22c55e;
+
+    color:#fff;
+
+}
+
+.toggleDone{
+
+    background:#111;
+
+    color:#fff;
+
+}
+
+.edit{
+
+    background:#f8b400;
+
+}
+
+.delete{
+
+    background:#d62828;
+
+    color:#fff;
+
+}
+
+
+/* ==========================
+ BOTÃO FLUTUANTE
+========================== */
+
+.fab{
+
+    position:fixed;
+
+    right:20px;
+
+    bottom:20px;
+
+    width:70px;
+
+    height:70px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#f8b400;
+
+    color:#111;
+
+    font-size:38px;
+
+    cursor:pointer;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+
+}
+
+
+/* ==========================
+ MODAL
+========================== */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.6);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:flex-end;
+
+    z-index:500;
+
+}
+
+.hidden{
+
+    display:none;
+
+}
+
+.modal-content{
+
+    background:#fff;
+
+    width:100%;
+
+    max-height:92vh;
+
+    overflow:auto;
+
+    border-radius:25px 25px 0 0;
+
+    padding:20px;
+
+    animation:up .25s ease;
+
+}
+
+@keyframes up{
+
+    from{
+
+        transform:translateY(100%);
+
+    }
+
+    to{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ==========================
+ MODAL HEADER
+========================== */
+
+.modal-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+.modal-header button{
+
+    border:none;
+
+    background:none;
+
+    font-size:24px;
+
+    cursor:pointer;
+
+}
+
+
+/* ==========================
+ FORMULÁRIO
+========================== */
+
+.field{
+
+    margin-bottom:22px;
+
+}
+
+.field label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:bold;
+
+}
+
+.field input,
+
+.field textarea{
+
+    width:100%;
+
+    padding:14px;
+
+    border:1px solid #ddd;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+}
+
+textarea{
+
+    resize:none;
+
+}
+
+.radio-group{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+.paid-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    background: #f8f8f8;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    margin: 12px 0;
+}
+
+.paid-toggle span {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 62px;
+    height: 34px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: #ccc;
+    border-radius: 34px;
+    transition: .25s;
+    cursor: pointer;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    left: 4px;
+    top: 4px;
+    background: white;
+    border-radius: 50%;
+    transition: .25s;
+    box-shadow: 0 2px 6px rgba(0,0,0,.2);
+}
+
+.switch input:checked + .slider {
+    background: #22c55e;
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(28px);
+}
+
+.qty-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.qty-minus,
+.qty-plus {
+    width: 52px;
+    height: 52px;
+    border: none;
+    border-radius: 14px;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all .2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+}
+
+.qty-minus {
+    background: #ef4444;
+    color: #fff;
+}
+
+.qty-plus {
+    background: #22c55e;
+    color: #fff;
+}
+
+.qty-minus:active,
+.qty-plus:active {
+    transform: scale(.92);
+}
+
+.qty-value {
+    min-width: 50px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: #222;
+}
+/* ==========================
+ CARDÁPIO
+========================== */
+
+#menuList{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+.menu-item{
+
+    background:#fafafa;
+
+    border-radius:10px;
+
+    padding:12px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.menu-item button{
+
+    border:none;
+
+    background:#f8b400;
+
+    width:36px;
+
+    height:36px;
+
+    border-radius:50%;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+}
+
+
+/* ==========================
+ ITENS ESCOLHIDOS
+========================== */
+
+#selectedItems{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+    color:#444;
+
+}
+
+.selected-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+}
+
+
+/* ==========================
+ TOTAL
+========================== */
+
+.total-box{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:#111;
+
+    color:#fff;
+
+    padding:18px;
+
+    border-radius:14px;
+
+    margin-bottom:20px;
+
+}
+
+.total-box strong{
+
+    color:#f8b400;
+
+    font-size:22px;
+
+}
+
+
+/* ==========================
+ BOTÕES MODAL
+========================== */
+
+.buttons{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+.buttons button{
+
+    flex:1;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:16px;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+}
+
+.primary{
+
+    background:#22c55e;
+
+    color:#fff;
+
+}
+
+.secondary{
+
+    background:#ddd;
+
+}
+
+
+/* ==========================
+ ENTREGUE
+========================== */
+
+.order-card.done{
+
+    opacity:.6;
+
+    filter:grayscale(1);
+
+}
+
+
+/* ==========================
+ MOBILE
+========================== */
+
+@media (max-width:420px){
+
+    .resume{
+
+        gap:8px;
+
+    }
+
+    .resume-card{
+
+        padding:12px 8px;
+
+    }
+
+    .customer-name{
+
+        font-size:18px;
+
+    }
+
+}
+

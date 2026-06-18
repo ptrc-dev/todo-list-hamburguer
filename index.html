@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+
+    <title>STEAK BURGER • Lista de Espera</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <link rel="manifest" href="manifest.json" />
+
+    <meta name="theme-color" content="#111111" />
+  </head>
+  <body>
+    <!-- HEADER -->
+
+    <header class="header">
+      <img
+        src="https://staginganotaai.s3.us-west-2.amazonaws.com/produtos/6a285481946a99de6ed5b59a1781169389325blob"
+        alt="Steak Burger"
+        class="logo"
+      />
+
+      <div>
+        <h1>STEAK BURGER</h1>
+
+        <span>Lista de Espera</span>
+      </div>
+    </header>
+
+    <!-- RESUMO -->
+
+    <section class="resume">
+      <div class="resume-card">
+        <small>Pedidos</small>
+
+        <strong id="totalOrders"> 0 </strong>
+      </div>
+
+      <div class="resume-card">
+        <small>Recebido</small>
+
+        <strong id="paidValue"> R$ 0,00 </strong>
+      </div>
+
+      <div class="resume-card">
+        <small>Pendente</small>
+
+        <strong id="pendingValue"> R$ 0,00 </strong>
+      </div>
+    </section>
+
+    <!-- PESQUISA -->
+
+    <section class="search">
+      <input type="text" id="search" placeholder="🔍 Procurar cliente..." />
+    </section>
+
+    <!-- LISTA -->
+
+    <main id="ordersList">
+      <!-- pedidos -->
+    </main>
+
+    <!-- BOTÃO FLUTUANTE -->
+
+    <button id="newOrderButton" class="fab">+</button>
+
+    <!-- MODAL -->
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Novo Pedido</h2>
+
+          <button id="closeModal">✕</button>
+        </div>
+
+        <!-- NOME -->
+
+        <div class="field">
+          <label> Nome do Cliente </label>
+
+          <input type="text" id="customerName" placeholder="Ex.: João" />
+        </div>
+
+        <!-- CARDÁPIO -->
+
+        <div class="field">
+          <label> Cardápio </label>
+
+          <div id="menuList">
+            <!-- carregado pelo JS -->
+          </div>
+        </div>
+
+        <!-- ITENS -->
+
+        <div class="field">
+          <label> Pedido </label>
+
+          <div id="selectedItems">Nenhum item adicionado.</div>
+        </div>
+
+        <!-- OBSERVAÇÃO -->
+
+        <div class="field">
+          <label> Observações </label>
+
+          <textarea
+            id="observation"
+            rows="4"
+            placeholder="Sem cebola, ketchup separado..."
+          ></textarea>
+        </div>
+
+        <!-- PAGO -->
+
+        <div class="field">
+          <div class="paid-toggle">
+            <span>Pedido Pago</span>
+
+            <label class="switch">
+              <input type="checkbox" id="isPaid" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- TOTAL -->
+
+        <div class="total-box">
+          Total
+
+          <strong id="orderTotal"> R$ 0,00 </strong>
+        </div>
+
+        <!-- BOTÕES -->
+
+        <div class="buttons">
+          <button class="secondary" id="cancelButton">Cancelar</button>
+
+          <button class="primary" id="saveOrder">Salvar Pedido</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEMPLATE DO CARD -->
+
+    <template id="orderTemplate">
+      <div class="order-card">
+        <div class="card-top">
+          <div>
+            <h3 class="customer-name"></h3>
+
+            <small class="time"></small>
+          </div>
+
+          <div class="status"></div>
+        </div>
+
+        <div class="card-total">
+          Total
+
+          <strong class="total"></strong>
+        </div>
+
+        <button class="expand">Ver Pedido</button>
+
+        <div class="details">
+          <div class="items"></div>
+
+          <div class="observation"></div>
+
+          <div class="actions">
+            <button class="togglePaid">💰 Pago</button>
+
+            <button class="toggleDone">✅ Entregue</button>
+
+            <button class="edit">✏️ Editar</button>
+
+            <button class="delete">🗑 Excluir</button>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <script src="cardapio.js"></script>
+
+    <script src="app.js"></script>
+  </body>
+</html>
